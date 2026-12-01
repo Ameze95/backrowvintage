@@ -337,7 +337,7 @@
       <div><div class="etq">01 — The archive</div><div class="h-b">Piezas en el archivo</div></div>
       <span class="num-seccion">RLQ · 041 → 043</span>
     </div>
-    <div class="grid-piezas">
+    <div class="grid-piezas" id="grid-piezas-v">
 
       <div class="pieza destacada perforado">
         <div class="cod"><span>RLQ-043 · destacada</span><span class="st">New in</span></div>
@@ -515,6 +515,44 @@
   </div>
 </div>
 
+<script>
+/* === fichas en vivo desde el back office (Supabase, lectura pública con RLS) === */
+const SB_URL = "";       // <- https://<ref>.supabase.co (Gabi pega aquí)
+const SB_ANON = "";      // <- clave anon/publicable (solo lectura)
+async function cargarFichas(){
+  if (!SB_URL || !SB_ANON) return; // sin claves: queda la demo
+  try{
+    const r = await fetch(SB_URL + "/rest/v1/fichas?select=codigo,titulo,linea,talla,medidas,condicion,precio,procedencia,estado,fotos&estado=in.(publicada,reservada)&order=creado.desc&limit=24",
+      {headers: {apikey: SB_ANON, Authorization: "Bearer " + SB_ANON}});
+    if (!r.ok) return;
+    const fichas = await r.json();
+    if (!Array.isArray(fichas) || fichas.length < 3) return; // con poco material, la demo manda
+    const g = document.getElementById("grid-piezas-v");
+    if (!g) return;
+    const sel = {titulo:"nombre", linea:"linea", talla:"talla", medidas:"medidas", condicion:"condicion", precio:"precio", procedencia:"procedencia"};
+    g.innerHTML = fichas.map((f,i) => {
+      const wa = "https://wa.me/34600000000?text=" + encodeURIComponent("Hola, me interesa " + f.codigo + " (" + f.titulo + (f.precio ? ", " + f.precio + " €" : "") + ")");
+      const foto = (f.fotos && f.fotos.length) ? `<img src="${f.fotos[0]}" alt="${f.titulo}">` : "";
+      return `<div class="pieza${i === 0 && f.fotos?.length ? " destacada" : ""}">
+        <div class="cod"><span>${f.codigo}</span><span class="st">${f.estado === "reservada" ? "Reservada" : "New in"}</span></div>
+        <div class="foto">${foto}</div>
+        <div class="cuerpo">
+          <div class="nombre">${f.titulo}<small>${[f.linea, f.talla ? "talla " + f.talla : ""].filter(Boolean).join(" · ")}</small></div>
+          <table class="ficha">
+            <tr><td>Era</td><td>${f.linea || "—"}</td></tr>
+            <tr><td>Condition</td><td><span class="cond">${f.condicion || "Excellent"}</span></td></tr>
+            <tr><td>Measurements</td><td>${f.medidas || "—"}</td></tr>
+          </table>
+          <div class="fila-baja"><div class="precio">${f.precio ?? "—"} ${f.precio ? "€" : ""}</div>
+          <div class="acciones"><a class="btn-res" href="${wa}" target="_blank" rel="noopener">Reservar</a></div></div>
+        </div>
+        ${f.procedencia ? `<div class="procedencia">${f.procedencia}</div>` : ""}
+      </div>`;
+    }).join("");
+  }catch(e){ /* sin red o sin claves: la demo queda */ }
+}
+cargarFichas();
+</script>
 <script>
 function ruta(){
   var h = location.hash || '#/';
