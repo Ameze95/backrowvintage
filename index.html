@@ -517,12 +517,12 @@
 
 <script>
 /* === fichas en vivo desde el back office (Supabase, lectura pública con RLS) === */
-const SB_URL = "";       // <- https://<ref>.supabase.co (Gabi pega aquí)
-const SB_ANON = "";      // <- clave anon/publicable (solo lectura)
+const SB_URL = "https://nvjctifwrerlydxbyqxh.supabase.co";       // <- https://<ref>.supabase.co (Gabi pega aquí)
+const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im52amN0aWZ3cmVybHlkeGJ5cXhoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3MzQ2MDQsImV4cCI6MjEwNzMxMDYwNH0.e9O5BSMC7O9kd3jOBx3-7wXDXk5OsePSuthoTymi2N0";      // <- clave anon/publicable (solo lectura)
 async function cargarFichas(){
   if (!SB_URL || !SB_ANON) return; // sin claves: queda la demo
   try{
-    const r = await fetch(SB_URL + "/rest/v1/fichas?select=codigo,titulo,linea,talla,medidas,condicion,precio,procedencia,estado,fotos&estado=in.(publicada,reservada)&order=creado.desc&limit=24",
+    const r = await fetch(SB_URL + "/rest/v1/br_fichas?select=codigo,titulo,linea,talla,medidas,condicion,precio,procedencia,estado,fotos&estado=in.(publicada,reservada)&order=creado.desc&limit=24",
       {headers: {apikey: SB_ANON, Authorization: "Bearer " + SB_ANON}});
     if (!r.ok) return;
     const fichas = await r.json();
