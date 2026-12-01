@@ -42,7 +42,7 @@
   .mano{font-family:var(--f-mano);font-size:1.5rem;line-height:1.05;color:var(--hueso);transform:rotate(-1.4deg)}
   .marca-rot{position:relative;white-space:nowrap}
   .marca-rot::after{content:'';position:absolute;left:-.1em;right:-.1em;bottom:.03em;height:.4em;background:var(--amarillo);
-    mix-blend-mode:multiply;opacity:.55;z-index:-1;transform:rotate(-.6deg) skewX(-6deg)}
+    opacity:.45;z-index:-1;transform:rotate(-.6deg) skewX(-6deg)}
   .misreg{position:relative;z-index:1}
   .misreg::before{content:attr(data-t);position:absolute;left:2px;top:2px;color:var(--rojo);z-index:-1;opacity:.5}
   .perforado{--p:radial-gradient(circle 4px at 4px 50%,transparent 96%,#000 100%);
@@ -61,7 +61,7 @@
   .puerta h2{font-size:var(--t-xl);font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
   .puerta .verbo{font-size:var(--t-xl);font-weight:900;text-transform:uppercase}
   .puerta .mini{font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:10px}
-  .puerta .foto{flex:1;display:grid;place-items:center;margin:24px 0;position:relative;min-height:200px}
+  .puerta .foto{flex:1;display:grid;place-items:center;margin:24px 0 48px;position:relative;min-height:200px}
   .puerta .foto img{max-height:300px;width:auto;max-width:100%;border:1px solid var(--linea-n)}
   .puerta .entrar{align-self:flex-start;font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.16em;text-transform:uppercase;border:1px solid;padding:12px 26px;transition:transform .2s}
   .puerta:hover .entrar{transform:translate(-2px,-2px)}
@@ -97,12 +97,14 @@
   .hero-v .foto-hero img{width:100%;height:auto;border:1px solid var(--linea-n)}
   .hero-v .foto-hero .celo{top:-12px;left:-16px}
   .hero-v .foto-hero .celo2{top:-10px;right:-14px;transform:rotate(5deg)}
-  .hero-v .nota-mano{position:absolute;bottom:-30px;left:12px;z-index:4}
+  .hero-v .nota-mano{position:absolute;bottom:-26px;left:12px;z-index:4}
+  .hero-v .foto-hero{margin-bottom:34px}
   .cinta{background:var(--amarillo);color:var(--negro);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:10px clamp(16px,3vw,40px);display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;text-align:center}
   .cinta span{white-space:nowrap}
 
-  .bloque{padding:clamp(48px,6vw,96px) clamp(16px,3vw,40px);position:relative}
-  .bloque.compacto{padding:32px clamp(16px,3vw,40px);position:relative}
+  .bloque{padding:clamp(48px,6vw,96px) clamp(16px,3vw,40px);position:relative;scroll-margin-top:90px}
+  .bloque.compacto{padding:32px clamp(16px,3vw,40px);position:relative;scroll-margin-top:90px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--amarillo);outline-offset:2px}
   .etq{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amarillo);margin-bottom:8px}
   .h-b{font-size:var(--t-l);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:clamp(18px,3vw,30px)}
   .num-seccion{font-family:var(--f-mono);font-size:.72rem;color:var(--gris);letter-spacing:.2em}
@@ -210,7 +212,7 @@
   .cond-c:nth-child(3){rotate:.4deg}
   .cond-c b{display:block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
   .cond-c p{font-size:.88rem;color:var(--gris);line-height:1.6}
-  .cond-c .mano{position:absolute;bottom:-14px;right:14px;color:var(--rojo);font-size:1.2rem}
+  .cond-c .mano{position:absolute;bottom:4px;right:12px;color:var(--rojo);font-size:1.2rem}
 
   .press{display:flex;gap:14px;flex-wrap:wrap}
   .press-c{border:none;background:var(--papel2);padding:16px 20px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);box-shadow:3px 3px 0 rgba(27,26,23,.12)}
@@ -227,6 +229,7 @@
     .pieza.destacada .foto{height:clamp(260px,50vw,380px)}
     .hero-v{grid-template-columns:1fr}
     .hero-v .foto-hero{max-width:420px}
+    .hero-v .nota-mano{position:static;display:inline-block;margin-top:10px}
     .fits{grid-template-columns:1fr}
     .showroom{grid-template-columns:1fr}
     .fila-ind{grid-template-columns:1fr auto;grid-template-areas:"q estado" "meta meta" "acc acc"}
@@ -316,7 +319,7 @@
 
   <div class="hero-v grano-d">
     <div>
-      <h1 class="misreg" data-t="Vintage designer. Handpicked. Curated.">Vintage designer.<br><span class="marca-rot">Handpicked.</span><br>Curated.</h1>
+      <h1>Vintage designer.<br><span class="marca-rot">Handpicked.</span><br>Curated.</h1>
       <div class="bajada">Marcas antiguas buscadas, submarcas de archivo y colaboraciones. Cada pieza pasa por nuestra mano, por nuestra ficha y por su número — y cada pieza es una sola vez en el mundo.</div>
       <a class="cta" href="#v-intro">Ver el archivo ↓</a>
       <div class="apoyo">RLQ codes · condition graded · provenance documented · ships worldwide</div>
@@ -411,12 +414,14 @@
 
   <div class="bloque compacto grano-d" style="border-top:1px solid var(--linea-n)">
     <div class="showroom" style="position:relative">
-      <svg class="sello" viewBox="0 0 160 160" aria-hidden="true"><defs><filter id="goma"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter></defs><g filter="url(#goma)" fill="none" stroke="#c33b22" stroke-width="3"><circle cx="80" cy="80" r="64"/><circle cx="80" cy="80" r="56" stroke-width="1.5"/></g><text x="80" y="74" text-anchor="middle" font-family="Space Mono, monospace" font-size="13" fill="#c33b22">SHOWROOM</text><text x="80" y="92" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#c33b22">BY APPOINTMENT</text></svg>
       <div>
         <h3>Showroom by appointment</h3>
         <p>Thursday to Saturday. Ven a probar lo que has reservado — o a que te recomendemos por lo que ya te ha gustado. Gràcia, Barcelona.</p>
       </div>
-      <a class="cta" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20hora%20de%20showroom" target="_blank" rel="noopener">Pedir hora →</a>
+      <div style="position:relative">
+        <svg class="sello" style="top:-22px;right:-12px;width:96px;height:96px" viewBox="0 0 160 160" aria-hidden="true"><g fill="none" stroke="#c33b22" stroke-width="3" opacity=".9"><circle cx="80" cy="80" r="64"/><circle cx="80" cy="80" r="56" stroke-width="1.5"/></g><text x="80" y="74" text-anchor="middle" font-family="Space Mono, monospace" font-size="13" fill="#c33b22">SHOWROOM</text><text x="80" y="92" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#c33b22">BY APPOINTMENT</text></svg>
+        <a class="cta" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20hora%20de%20showroom" target="_blank" rel="noopener">Pedir hora →</a>
+      </div>
     </div>
   </div>
 
