@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACKROW VINTAGE · Barcelona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Mono:wght@400;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#131210; --tinta:#201e1a; --superficie:#191815; --profundo:#0d0c0b;
+    --hueso:#ece7db; --papel:#e9e3d7; --papel2:#f2ecdf;
+    --amarillo:#e5c339; --amarillo-tinta:#b8921d; --rojo:#c33b22; --gris:#6e6a61;
+    --linea-n:rgba(236,231,219,.15); --linea-h:rgba(27,26,23,.16);
+    --f-display:'Archivo','Helvetica Neue',sans-serif;
+    --f-mono:'Space Mono',ui-monospace,monospace;
+    --f-mano:'Caveat','Segoe Print',cursive;
+    --t-s:clamp(.8rem,.78rem + .2vw,.92rem);
+    --t-m:clamp(1rem,.96rem + .3vw,1.12rem);
+    --t-l:clamp(1.45rem,1.2rem + 1vw,1.95rem);
+    --t-xl:clamp(2.1rem,1.5rem + 3vw,3.4rem);
+    --t-xxl:clamp(2.6rem,1.4rem + 6vw,5.6rem);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:hidden}
+  body{font-family:var(--f-display);color:var(--hueso);background:var(--negro);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .pag{display:none;min-height:100vh;overflow-x:hidden}
+  .pag.activa{display:block}
+
+  /* ===== capa handmade ===== */
+  .grano-l::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E")}
+  .grano-d::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)' opacity='.28'/%3E%3C/svg%3E")}
+  .celo{position:absolute;width:96px;height:28px;background:rgba(233,227,205,.42);box-shadow:0 1px 3px rgba(0,0,0,.25);
+    transform:rotate(-6deg);mix-blend-mode:screen;z-index:3;pointer-events:none;
+    -webkit-mask:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent);mask:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent)}
+  .celo::after{content:'';position:absolute;inset:0;opacity:.25;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 1px,transparent 1px 4px)}
+  .mano{font-family:var(--f-mano);font-size:1.5rem;line-height:1.05;color:var(--hueso);transform:rotate(-1.4deg)}
+  .marca-rot{position:relative;white-space:nowrap}
+  .marca-rot::after{content:'';position:absolute;left:-.1em;right:-.1em;bottom:.03em;height:.4em;background:var(--amarillo);
+    mix-blend-mode:multiply;opacity:.55;z-index:-1;transform:rotate(-.6deg) skewX(-6deg)}
+  .misreg{position:relative;z-index:1}
+  .misreg::before{content:attr(data-t);position:absolute;left:2px;top:2px;color:var(--rojo);z-index:-1;opacity:.5}
+  .perforado{--p:radial-gradient(circle 4px at 4px 50%,transparent 96%,#000 100%);
+    -webkit-mask:var(--p) left/8px 100% repeat-y,var(--p) right/8px 100% repeat-y,linear-gradient(#000,#000) center/calc(100% - 16px) 100% no-repeat;
+    mask:var(--p) left/8px 100% repeat-y,var(--p) right/8px 100% repeat-y,linear-gradient(#000,#000) center/calc(100% - 16px) 100% no-repeat}
+
+  /* ===== puertas ===== */
+  #pag-puertas{background:var(--profundo)}
+  #puertas{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 46px)}
+  .puerta{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,4vw,48px);cursor:pointer;transition:filter .25s;position:relative}
+  .puerta:hover{filter:brightness(1.07)}
+  .puerta:active{filter:brightness(.92)}
+  .p-vintage{background:var(--negro)}
+  .p-archive{background:var(--papel);color:var(--tinta);border-left:1px solid var(--linea-h)}
+  .puerta .marca{display:flex;align-items:center;gap:16px}
+  .puerta h2{font-size:var(--t-xl);font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
+  .puerta .verbo{font-size:var(--t-xl);font-weight:900;text-transform:uppercase}
+  .puerta .mini{font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:10px}
+  .puerta .foto{flex:1;display:grid;place-items:center;margin:24px 0;position:relative;min-height:200px}
+  .puerta .foto img{max-height:300px;width:auto;max-width:100%;border:1px solid var(--linea-n)}
+  .puerta .entrar{align-self:flex-start;font-family:var(--f-mono);font-size:var(--t-s);letter-spacing:.16em;text-transform:uppercase;border:1px solid;padding:12px 26px;transition:transform .2s}
+  .puerta:hover .entrar{transform:translate(-2px,-2px)}
+  .p-vintage .entrar{border-color:var(--amarillo);color:var(--amarillo);box-shadow:4px 4px 0 rgba(229,195,57,.35)}
+  .p-archive .entrar{border-color:var(--rojo);color:var(--rojo);box-shadow:4px 4px 0 rgba(195,59,34,.3)}
+  .cinta-inferior{height:46px;background:var(--amarillo);color:var(--negro);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px 18px;flex-wrap:wrap;padding:0 20px;text-align:center}
+
+  /* ===== cabecera ===== */
+  .cabecera{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);border-bottom:1px solid;position:sticky;top:0;z-index:20;gap:12px;flex-wrap:wrap}
+  .vintage{background:var(--negro);border-color:var(--linea-n)}
+  .archivo-p{background:var(--papel);color:var(--tinta);border-color:var(--linea-h)}
+  .cabecera .izq{display:flex;align-items:center;gap:12px}
+  .cabecera .nombre{font-weight:800;letter-spacing:.04em;font-size:1rem;text-transform:uppercase;line-height:1.05}
+  .cabecera .nombre small{display:block;font-size:.6rem;font-weight:500;letter-spacing:.18em;opacity:.6;margin-top:3px;font-family:var(--f-mono)}
+  .menu{display:flex;gap:clamp(12px,2vw,26px);font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+  .menu a{opacity:.65;padding-bottom:3px}
+  .menu a:hover,.menu a.on{opacity:1;border-bottom:2px solid var(--amarillo)}
+  .archivo-p .menu a:hover,.archivo-p .menu a.on{border-color:var(--rojo)}
+  .wa-top{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--linea-n);padding:8px 14px;transition:all .15s}
+  .vintage .wa-top{color:var(--hueso)}
+  .wa-top:hover{border-color:var(--amarillo);color:var(--amarillo)}
+  .archivo-p .wa-top{border-color:var(--linea-h);color:var(--tinta)}
+  .archivo-p .wa-top:hover{border-color:var(--rojo);color:var(--rojo)}
+
+  /* ===== vintage ===== */
+  .hero-v{position:relative;background:var(--negro);padding:clamp(40px,6vw,90px) clamp(16px,3vw,40px);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .hero-v h1{font-size:var(--t-xxl);line-height:.95;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .hero-v .bajada{color:rgba(236,231,219,.72);margin-top:18px;font-size:var(--t-m);line-height:1.65;max-width:420px}
+  .hero-v .cta{display:inline-block;margin-top:24px;background:var(--amarillo);color:var(--negro);font-family:var(--f-mono);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:13px 28px;box-shadow:5px 5px 0 rgba(229,195,57,.3);transition:transform .15s}
+  .hero-v .cta:hover{transform:translate(-2px,-2px)}
+  .hero-v .apoyo{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(236,231,219,.55);margin-top:16px}
+  .hero-v .foto-hero{position:relative;transform:rotate(.6deg)}
+  .hero-v .foto-hero img{width:100%;height:auto;border:1px solid var(--linea-n)}
+  .hero-v .foto-hero .celo{top:-12px;left:-16px}
+  .hero-v .foto-hero .celo2{top:-10px;right:-14px;transform:rotate(5deg)}
+  .hero-v .nota-mano{position:absolute;bottom:-30px;left:12px;z-index:4}
+  .cinta{background:var(--amarillo);color:var(--negro);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:10px clamp(16px,3vw,40px);display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;text-align:center}
+  .cinta span{white-space:nowrap}
+
+  .bloque{padding:clamp(48px,6vw,96px) clamp(16px,3vw,40px);position:relative}
+  .bloque.compacto{padding:32px clamp(16px,3vw,40px);position:relative}
+  .etq{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amarillo);margin-bottom:8px}
+  .h-b{font-size:var(--t-l);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:clamp(18px,3vw,30px)}
+  .num-seccion{font-family:var(--f-mono);font-size:.72rem;color:var(--gris);letter-spacing:.2em}
+
+  .grid-piezas{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(20px,3vw,34px) clamp(14px,2vw,26px)}
+  .pieza{grid-column:span 4;border:1px solid var(--linea-n);background:var(--superficie);position:relative;transition:transform .18s ease,box-shadow .18s ease}
+  .pieza:hover{transform:translate(-3px,-3px) rotate(-.5deg);box-shadow:6px 6px 0 rgba(229,195,57,.85)}
+  .pieza:nth-of-type(odd){rotate:-.5deg}
+  .pieza:nth-of-type(even){rotate:.4deg}
+  .pieza.destacada{grid-column:span 8;grid-row:span 2}
+  .pieza .cod{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.12em;color:rgba(236,231,219,.55);padding:10px 14px 0;text-transform:uppercase;gap:8px}
+  .pieza .cod .st{color:var(--amarillo)}
+  .pieza .foto{margin:10px 14px 0;height:240px;overflow:hidden;border:1px solid var(--linea-n);position:relative}
+  .pieza.destacada .foto{height:clamp(280px,34vw,420px)}
+  .pieza .foto img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .pieza .cuerpo{padding:14px 16px 16px}
+  .pieza .nombre{font-weight:700;font-size:1.06rem;line-height:1.2}
+  .pieza .nombre small{display:block;font-weight:500;color:rgba(236,231,219,.55);margin-top:3px;font-size:.82rem}
+  .pieza .ficha{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:.66rem;margin-top:10px;letter-spacing:.04em}
+  .pieza .ficha td{padding:4px 0;border-bottom:1px dotted rgba(236,231,219,.18)}
+  .pieza .ficha td:first-child{color:rgba(236,231,219,.5);width:96px;text-transform:uppercase;letter-spacing:.1em}
+  .cond{display:inline-block;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.12em;padding:2px 8px;border:1px solid var(--amarillo);color:var(--amarillo);text-transform:uppercase}
+  .pieza .fila-baja{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap}
+  .precio{display:inline-block;font-family:var(--f-mono);font-weight:700;font-size:1rem;padding:4px 12px;background:var(--amarillo);color:var(--negro);transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+  .acciones{display:flex;gap:8px;flex-wrap:wrap}
+  .btn-res{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(236,231,219,.35);padding:9px 16px;color:var(--hueso);background:none;cursor:pointer;transition:all .15s;display:inline-block}
+  .btn-res:hover{border-color:var(--amarillo);color:var(--amarillo);box-shadow:3px 3px 0 rgba(229,195,57,.4);transform:translate(-1px,-1px)}
+  .btn-sec{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:none;background:none;color:rgba(236,231,219,.6);cursor:pointer;padding:9px 6px}
+  .btn-sec:hover{color:var(--hueso)}
+  .procedencia{font-family:var(--f-mano);font-size:1.35rem;line-height:1.05;color:rgba(236,231,219,.85);padding:10px 16px 14px;transform:rotate(-.6deg)}
+  .procedencia .flecha{display:block;height:20px;margin-bottom:2px}
+  .chips-detalle{display:flex;gap:8px;padding:0 16px 14px}
+  .chips-detalle img{width:64px;height:64px;object-fit:cover;border:1px solid var(--linea-n)}
+
+  /* fits */
+  .fits{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);align-items:center}
+  .fits .chips{display:flex;gap:14px;margin-top:18px}
+  .fits .chips figure{flex:0 0 auto}
+  .fits .chips img{width:clamp(110px,14vw,170px);height:auto;border:1px solid var(--linea-n);transform:rotate(-1.2deg)}
+  .fits .chips figure:nth-child(2) img{transform:rotate(1.1deg)}
+  .fits figcaption{font-family:var(--f-mano);font-size:1.15rem;color:rgba(236,231,219,.7);margin-top:6px}
+  .fits .texto h3{font-size:var(--t-l);font-weight:800;text-transform:uppercase;margin-bottom:10px}
+  .fits .texto p{color:rgba(236,231,219,.72);font-size:var(--t-m);line-height:1.65}
+  .fits .texto .piezas-fit{margin-top:16px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--amarillo);line-height:2;text-transform:uppercase}
+
+  /* sold */
+  .vendidas{display:flex;gap:12px;flex-wrap:wrap}
+  .vendida{border:none;background:var(--superficie);padding:12px 16px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;color:rgba(236,231,219,.6);display:flex;gap:14px;align-items:center;text-transform:uppercase;flex-wrap:wrap}
+  .vendida:nth-child(3n){rotate:.8deg}
+  .vendida .tachado{text-decoration:line-through;color:rgba(236,231,219,.4)}
+  .vendida .btn-sec{padding:2px 4px;color:var(--amarillo);opacity:.8}
+  .vendida .btn-sec:hover{opacity:1}
+
+  /* showroom */
+  .showroom{border:none;background:var(--superficie);padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative}
+  .showroom:hover{box-shadow:8px 8px 0 rgba(229,195,57,.5)}
+  .showroom h3{font-size:var(--t-l);font-weight:800;text-transform:uppercase;margin-bottom:8px}
+  .showroom p{color:rgba(236,231,219,.72);font-size:var(--t-m);line-height:1.6;max-width:480px}
+  .showroom .cta{background:var(--amarillo);color:var(--negro);font-family:var(--f-mono);font-weight:700;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;padding:15px 30px;white-space:nowrap;box-shadow:4px 4px 0 rgba(0,0,0,.4);display:inline-block}
+  .showroom .cta:hover{transform:translate(-2px,-2px)}
+  .sello{position:absolute;top:-24px;right:-16px;width:118px;height:118px;transform:rotate(-9deg);opacity:.9;pointer-events:none;z-index:4}
+
+  .trust{display:flex;gap:10px 24px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(236,231,219,.65);padding:20px clamp(16px,3vw,40px) 34px;border-top:1px solid var(--linea-n)}
+  .trust a{color:rgba(236,231,219,.85);border-bottom:1px dotted rgba(236,231,219,.4)}
+  .trust a:hover{color:var(--amarillo);border-color:var(--amarillo)}
+  .pie-v{background:var(--profundo);color:rgba(236,231,219,.45);padding:20px clamp(16px,3vw,40px);display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap;gap:8px}
+  .pie-v a{color:rgba(236,231,219,.65)}
+  .pie-v a:hover{color:var(--amarillo)}
+
+  /* ===== archive (rental) ===== */
+  .archivo-pag{background:var(--papel);color:var(--tinta);position:relative}
+  .hero-a{position:relative;background:var(--papel);color:var(--tinta);padding:clamp(44px,6vw,84px) clamp(16px,3vw,40px)}
+  .hero-a .kicker{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo);margin-bottom:14px}
+  .hero-a h1{font-size:var(--t-xl);font-weight:900;text-transform:uppercase;line-height:1.02;max-width:680px;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .hero-a .bajada{margin-top:16px;color:var(--gris);font-size:var(--t-m);line-height:1.65;max-width:540px}
+  .hero-a .bajada b{color:var(--tinta)}
+  .sello-a{position:absolute;top:clamp(20px,4vw,56px);right:clamp(16px,4vw,60px);width:128px;height:128px;transform:rotate(7deg);opacity:.85;pointer-events:none}
+  .cinta-a{border-top:1px solid var(--linea-h);border-bottom:1px solid var(--linea-h);font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:10px clamp(16px,3vw,40px);display:flex;justify-content:center;gap:6px 24px;flex-wrap:wrap;color:var(--tinta)}
+
+  .bloque-a{padding:clamp(48px,6vw,90px) clamp(16px,3vw,40px);position:relative}
+  .bloque-a.compacto{padding:32px clamp(16px,3vw,40px);position:relative}
+  .etq-a{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
+  .h-b{font-size:var(--t-l);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:clamp(18px,3vw,30px)}
+
+  /* indice tipografico */
+  .indice{border-top:2px solid var(--tinta)}
+  .fila-ind{display:grid;grid-template-columns:84px 1.6fr 1fr .9fr auto;gap:10px 20px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--linea-h);transition:background .15s}
+  .fila-ind:hover{background:var(--papel2)}
+  .fila-ind .cod{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;color:var(--gris)}
+  .fila-ind .q{font-weight:700;font-size:1.05rem;line-height:1.15}
+  .fila-ind .q small{display:block;font-weight:500;color:var(--gris);font-size:.8rem;margin-top:2px}
+  .fila-ind .meta{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.04em;color:var(--gris);line-height:1.7;text-transform:uppercase}
+  .estado{justify-self:start;font-family:var(--f-mono);font-size:.58rem;letter-spacing:.12em;padding:3px 9px;text-transform:uppercase;font-weight:700}
+  .estado.libre{background:var(--tinta);color:var(--amarillo);transform:rotate(-1.5deg)}
+  .estado.ocupado{background:var(--rojo);color:var(--papel);transform:rotate(1.2deg)}
+  .acciones-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .btn-ind{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--tinta);padding:9px 14px;background:none;color:var(--tinta);cursor:pointer;transition:all .15s;display:inline-block}
+  .btn-ind:hover{background:var(--tinta);color:var(--amarillo);box-shadow:3px 3px 0 rgba(195,59,34,.5);transform:translate(-1px,-1px)}
+  .btn-ind.ghost{border:none;background:none;color:var(--gris);text-decoration:underline dotted}
+  .btn-ind.ghost:hover{background:none;color:var(--rojo);box-shadow:none;transform:none}
+
+  .condiciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .cond-c{border:1px solid var(--linea-h);padding:20px;background:var(--papel2);position:relative}
+  .cond-c:nth-child(2){rotate:-.5deg}
+  .cond-c:nth-child(3){rotate:.4deg}
+  .cond-c b{display:block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
+  .cond-c p{font-size:.88rem;color:var(--gris);line-height:1.6}
+  .cond-c .mano{position:absolute;bottom:-14px;right:14px;color:var(--rojo);font-size:1.2rem}
+
+  .press{display:flex;gap:14px;flex-wrap:wrap}
+  .press-c{border:none;background:var(--papel2);padding:16px 20px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);box-shadow:3px 3px 0 rgba(27,26,23,.12)}
+  .press-c:nth-child(2n){rotate:-.6deg}
+  .press-c b{color:var(--tinta)}
+
+  .pie-a{background:var(--papel);color:var(--gris);padding:20px clamp(16px,3vw,40px);border-top:1px solid var(--linea-h);display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap;gap:8px}
+  .pie-a a{color:var(--tinta);border-bottom:1px dotted var(--gris)}
+  .pie-a a:hover{color:var(--rojo);border-color:var(--rojo)}
+
+  /* ===== móvil ===== */
+  @media (max-width:900px){
+    .pieza,.pieza.destacada{grid-column:span 6}
+    .pieza.destacada .foto{height:clamp(260px,50vw,380px)}
+    .hero-v{grid-template-columns:1fr}
+    .hero-v .foto-hero{max-width:420px}
+    .fits{grid-template-columns:1fr}
+    .showroom{grid-template-columns:1fr}
+    .fila-ind{grid-template-columns:1fr auto;grid-template-areas:"q estado" "meta meta" "acc acc"}
+    .fila-ind .cod{display:none}
+    .fila-ind .q{grid-area:q;padding-left:0}
+    .fila-ind .meta{grid-area:meta}
+    .fila-ind .estado{grid-area:estado;justify-self:end}
+    .acciones-a{grid-area:acc;justify-content:flex-start}
+  }
+  @media (max-width:600px){
+    #puertas{grid-template-columns:1fr}
+    .p-archive{border-left:none;border-top:2px solid var(--linea-h)}
+    .puerta h2{font-size:var(--t-l)}
+    .cabecera{flex-direction:column;align-items:flex-start;gap:10px}
+    .menu{gap:14px}
+    .pieza,.pieza.destacada{grid-column:1/-1}
+    .cinta,.cinta-a,.cinta-inferior{gap:4px 12px;font-size:.64rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PUERTAS ============ -->
+<div class="pag activa" id="pag-puertas">
+  <div id="puertas">
+    <a class="puerta p-vintage grano-d" href="#/vintage" style="position:relative">
+      <div class="marca">
+        <div class="logo-sitio"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#131210" stroke="rgba(236,231,219,.2)"/><g fill="#e5c339"><path d="M26 14 L30 13 L31 30 L34 44 L30 45 L27 32 L21 46 L17 45 Z"/><rect x="30" y="13" width="5" height="20" rx="2" transform="rotate(4 32 23)"/><rect x="29" y="43" width="10" height="4" rx="1"/></g></svg></div>
+        <div><h2 class="verbo">Comprar · Shop</h2><div class="mini">Backrow Vintage · Barcelona</div></div>
+      </div>
+      <div class="foto">
+        <div style="position:relative;transform:rotate(-1deg)">
+          <span class="celo"></span>
+          <img src="fotos/look_aimday.jpg" alt="Fit del archivo: Nike ACG packable 1998, Nike Tn cap y pantalones paracaídas vintage">
+          <div class="mano" style="position:absolute;bottom:-34px;left:8px;color:var(--amarillo)">the fit 014 — AIM day</div>
+        </div>
+      </div>
+      <div>
+        <div class="mini" style="opacity:.55;margin-bottom:8px">Vintage designer · handpicked · curated</div>
+        <span class="entrar">Entrar →</span>
+      </div>
+    </a>
+    <a class="puerta p-archive grano-l" href="#/archivo" style="position:relative">
+      <div class="marca">
+        <div class="logo-sitio"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#131210"/><g fill="#e5c339"><path d="M26 14 L30 13 L31 30 L34 44 L30 45 L27 32 L21 46 L17 45 Z"/><rect x="30" y="13" width="5" height="20" rx="2" transform="rotate(4 32 23)"/><rect x="29" y="43" width="10" height="4" rx="1"/></g></svg></div>
+        <div><h2 class="verbo" style="color:var(--rojo)">Alquilar · Rent</h2><div class="mini">Backrow Archive · productions &amp; press</div></div>
+      </div>
+      <div class="foto">
+        <div style="font-family:var(--f-mono);text-align:left;max-width:340px;width:100%">
+          <div style="border-top:2px solid var(--tinta);border-bottom:1px solid var(--linea-h);padding:14px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center">
+            <div><b style="font-size:1rem">Prada nylon messenger</b><div style="font-size:.7rem;color:var(--gris);margin-top:3px">Spring 1999</div></div>
+            <span class="estado libre">(available)</span>
+          </div>
+          <div style="border-bottom:1px solid var(--linea-h);padding:14px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center">
+            <div><b style="font-size:1rem">Runway laced look FW98</b><div style="font-size:.7rem;color:var(--gris);margin-top:3px">look completo</div></div>
+            <span class="estado ocupado">On production</span>
+          </div>
+          <div style="border-bottom:2px solid var(--tinta);padding:14px 4px;display:flex;justify-content:space-between;gap:10px;align-items:center">
+            <div><b style="font-size:1rem">Curved-handle mini bag</b><div style="font-size:.7rem;color:var(--gris);margin-top:3px">early 2000s</div></div>
+            <span class="estado libre">(available)</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mini" style="opacity:.6;margin-bottom:8px">Rental of special old designer collections</div>
+        <span class="entrar">Entrar →</span>
+      </div>
+    </a>
+    <div class="cinta-inferior">Backrow Vintage — clothing · Backrow Archive — rental for productions &amp; press</div>
+  </div>
+</div>
+
+<!-- ============ VINTAGE ============ -->
+<div class="pag" id="pag-vintage" style="background:var(--negro);position:relative">
+  <div class="cabecera vintage">
+    <a class="izq" href="#/">
+      <div class="logo-sitio"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#131210" stroke="rgba(236,231,219,.25)"/><g fill="#e5c339"><path d="M26 14 L30 13 L31 30 L34 44 L30 45 L27 32 L21 46 L17 45 Z"/><rect x="30" y="13" width="5" height="20" rx="2" transform="rotate(4 32 23)"/><rect x="29" y="43" width="10" height="4" rx="1"/></g></svg></div>
+      <div class="nombre">Backrow Vintage<small>Barcelona · showroom by appointment</small></div>
+    </a>
+    <nav class="menu">
+      <a href="#/vintage" class="on">Archivo</a>
+      <a href="#/vintage">Fits</a>
+      <a href="#/archivo">Rental</a>
+    </nav>
+    <a class="wa-top" href="https://wa.me/34600000000?text=Hola%20Backrow%2C%20quiero%20reservar%20una%20pieza" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <div class="hero-v grano-d">
+    <div>
+      <h1 class="misreg" data-t="Vintage designer. Handpicked. Curated.">Vintage designer.<br><span class="marca-rot">Handpicked.</span><br>Curated.</h1>
+      <div class="bajada">Marcas antiguas buscadas, submarcas de archivo y colaboraciones. Cada pieza pasa por nuestra mano, por nuestra ficha y por su número — y cada pieza es una sola vez en el mundo.</div>
+      <a class="cta" href="#v-intro">Ver el archivo ↓</a>
+      <div class="apoyo">RLQ codes · condition graded · provenance documented · ships worldwide</div>
+    </div>
+    <div class="foto-hero">
+      <span class="celo"></span><span class="celo celo2"></span>
+      <img src="fotos/look_aimday.jpg" alt="Fit 014: Nike ACG packable jacket 1998, Nike Tn cap early 2k, pantalones paracaídas vintage">
+      <div class="nota-mano mano" style="color:var(--amarillo)">fit 014 — el look de la activación ↴</div>
+    </div>
+  </div>
+  <div class="cinta"><span>New arrivals</span><span>RLQ-041 → RLQ-043 just landed</span><span>Showroom: Thursday — Saturday</span></div>
+
+  <div class="bloque grano-d" id="v-intro">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <div><div class="etq">01 — The archive</div><div class="h-b">Piezas en el archivo</div></div>
+      <span class="num-seccion">RLQ · 041 → 043</span>
+    </div>
+    <div class="grid-piezas">
+
+      <div class="pieza destacada perforado">
+        <div class="cod"><span>RLQ-043 · destacada</span><span class="st">New in</span></div>
+        <div class="foto"><span class="celo"></span><img src="fotos/look_tnhex.jpg" alt="Slide de archivo: Nike Tn hex jacket early 2k con Nike ACG snowpants, ficha y crops de detalle"></div>
+        <div class="cuerpo">
+          <div class="nombre">El look Tn Hex + ACG Snowpants<small>early 2k · como entra una pieza al archivo</small></div>
+          <table class="ficha">
+            <tr><td>Era</td><td>early 2k · Tuned Air</td></tr>
+            <tr><td>Condition</td><td><span class="cond">Excellent · all original</span></td></tr>
+            <tr><td>Measurements</td><td>Jacket L · Pants W32</td></tr>
+          </table>
+          <div class="fila-baja"><div class="precio">set · 380 €</div><div class="acciones"><a class="btn-res" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%20RLQ-043%20(Tn%20Hex%20%2B%20ACG%20snowpants)" target="_blank" rel="noopener">Reservar</a><button class="btn-sec" type="button">Guardar ♡</button></div></div>
+        </div>
+        <div class="procedencia"><svg class="flecha" viewBox="0 0 120 20" fill="none" stroke="#e5c339" stroke-width="2" stroke-linecap="round"><path d="M4 12 C30 4 70 3 112 10 M104 5 L114 11 M104 16 L112 10"/></svg>ficha, detalle y procedencia — tal como subimos cada carrusel</div>
+      </div>
+
+      <div class="pieza">
+        <div class="cod"><span>RLQ-041</span><span class="st">New in</span></div>
+        <div class="foto"><img src="fotos/look_aimday.jpg" alt="Nike ACG packable jacket 1998 con cap Tn y parachute pants, fit del AIM day"></div>
+        <div class="cuerpo">
+          <div class="nombre">Nike ACG packable jacket<small>1998 · talla L</small></div>
+          <table class="ficha">
+            <tr><td>Era</td><td>1998 · ACG Archive</td></tr>
+            <tr><td>Condition</td><td><span class="cond">Deadstock · tagged</span></td></tr>
+            <tr><td>Measurements</td><td>Pecho 112 · Largo 68 cm</td></tr>
+          </table>
+          <div class="fila-baja"><div class="precio">280 €</div><div class="acciones"><a class="btn-res" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%20RLQ-041%20(ACG%20packable%201998%2C%20280%20€)" target="_blank" rel="noopener">Reservar</a><button class="btn-sec" type="button">Guardar ♡</button></div></div>
+        </div>
+        <div class="procedencia">de un armario cerrado<br>de Leeds — ni una puesta</div>
+      </div>
+
+      <div class="pieza">
+        <div class="cod"><span>RLQ-042</span><span class="st">New in</span></div>
+        <div class="foto"><img src="fotos/look_goretex.jpg" alt="Slide de archivo: Nike Gore-Tex paclite jacket early 2k con Nike Tn track pant"></div>
+        <div class="cuerpo">
+          <div class="nombre">Nike Gore-Tex paclite + Tn track pant<small>early 2k · set</small></div>
+          <table class="ficha">
+            <tr><td>Era</td><td>early 2k · Paclite</td></tr>
+            <tr><td>Condition</td><td><span class="cond">NWOT · sealed seams</span></td></tr>
+            <tr><td>Measurements</td><td>Jacket L · Pants W32</td></tr>
+          </table>
+          <div class="fila-baja"><div class="precio">410 €</div><div class="acciones"><a class="btn-res" href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%20RLQ-042%20(Gore-Tex%20%2B%20Tn%20track%20pant)" target="_blank" rel="noopener">Reservar</a><button class="btn-sec" type="button">Guardar ♡</button></div></div>
+        </div>
+        <div class="procedencia">llegó de un lote<br>de Holanda — con etiquetas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloque compacto grano-d" style="border-top:1px solid var(--linea-n)">
+    <div class="etq">02 — Fits</div>
+    <div class="h-b">El ojo, no el perchero</div>
+    <div class="fits">
+      <div class="texto">
+        <h3><span class="marca-rot">Fit 014</span> — Air Max TW</h3>
+        <p>Los fits que montamos para la activación del AIM day con las nuevas Air Max TW. Cada look mezcla épocas: el ACG del 98 con la Tn del 2k y el paracaídas vintage. La mirada es la pieza más difícil de copiar.</p>
+        <div class="piezas-fit">← RLQ-041 · ACG packable 1998<br>← Tn cap early 2k · detail<br>← parachute pants vintage</div>
+      </div>
+      <div class="chips">
+        <figure><img src="fotos/det_hex_logo.jpg" alt="Detalle: logo hex rojo del Tn hex jacket"><figcaption>detail 1 — hex logo</figcaption></figure>
+        <figure><img src="fotos/det_acg_tri.jpg" alt="Detalle: triángulo ACG bordado en las snowpants"><figcaption>detail 2 — ACG triangle</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloque compacto grano-d" style="border-top:1px solid var(--linea-n)">
+    <div class="etq">03 — Sold out</div>
+    <div class="h-b" style="font-size:1.3rem">Lo que ya pasó por aquí</div>
+    <div class="vendidas">
+      <div class="vendida"><span>RLQ-019 · Prada messenger 1999</span><b class="tachado">420 €</b><button class="btn-sec" type="button">Avisarme si vuelve ↺</button></div>
+      <div class="vendida"><span>RLQ-016 · Ice Jacket 1996</span><b class="tachado">520 €</b><button class="btn-sec" type="button">Avisarme si vuelve ↺</button></div>
+      <div class="vendida"><span>RLQ-011 · RLX polo 2000</span><b class="tachado">85 €</b><button class="btn-sec" type="button">Avisarme si vuelve ↺</button></div>
+    </div>
+  </div>
+
+  <div class="bloque compacto grano-d" style="border-top:1px solid var(--linea-n)">
+    <div class="showroom" style="position:relative">
+      <svg class="sello" viewBox="0 0 160 160" aria-hidden="true"><defs><filter id="goma"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter></defs><g filter="url(#goma)" fill="none" stroke="#c33b22" stroke-width="3"><circle cx="80" cy="80" r="64"/><circle cx="80" cy="80" r="56" stroke-width="1.5"/></g><text x="80" y="74" text-anchor="middle" font-family="Space Mono, monospace" font-size="13" fill="#c33b22">SHOWROOM</text><text x="80" y="92" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#c33b22">BY APPOINTMENT</text></svg>
+      <div>
+        <h3>Showroom by appointment</h3>
+        <p>Thursday to Saturday. Ven a probar lo que has reservado — o a que te recomendemos por lo que ya te ha gustado. Gràcia, Barcelona.</p>
+      </div>
+      <a class="cta" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20hora%20de%20showroom" target="_blank" rel="noopener">Pedir hora →</a>
+    </div>
+  </div>
+
+  <div class="trust"><span>Se envía a todo el mundo</span><span>Devolución 14 días</span><span><a href="https://instagram.com/backrowvintage" target="_blank" rel="noopener">@backrowvintage</a></span><span><a href="https://instagram.com/backrowarchive" target="_blank" rel="noopener">@backrowarchive</a></span></div>
+  <div class="pie-v">
+    <span>Backrow Vintage · Barcelona</span>
+    <span><a href="#/archivo">Rental → Backrow Archive</a></span>
+    <span>RLQ · pieces of which there is only one</span>
+  </div>
+</div>
+
+<!-- ============ ARCHIVO (rental) ============ -->
+<div class="pag archivo-pag" id="pag-archivo">
+  <div class="cabecera archivo-p">
+    <a class="izq" href="#/">
+      <div class="logo-sitio"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#131210"/><g fill="#e5c339"><path d="M26 14 L30 13 L31 30 L34 44 L30 45 L27 32 L21 46 L17 45 Z"/><rect x="30" y="13" width="5" height="20" rx="2" transform="rotate(4 32 23)"/><rect x="29" y="43" width="10" height="4" rx="1"/></g></svg></div>
+      <div class="nombre">Backrow Archive<small>rental · productions &amp; press</small></div>
+    </a>
+    <nav class="menu">
+      <a href="#/archivo" class="on">Catálogo</a>
+      <a href="#/archivo">Press</a>
+      <a href="#/vintage">Shop</a>
+    </nav>
+    <a class="wa-top" href="https://wa.me/34600000000?text=Hola%20Backrow%20Archive%2C%20quiero%20pedir%20un%20pull" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <div class="hero-a grano-l">
+    <svg class="sello-a" viewBox="0 0 160 160" aria-hidden="true"><defs><filter id="goma2"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6"/></filter></defs><g filter="url(#goma2)" fill="none" stroke="#c33b22" stroke-width="3"><rect x="14" y="14" width="132" height="132" rx="8"/><rect x="22" y="22" width="116" height="116" rx="5" stroke-width="1.5"/></g><text x="80" y="70" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" fill="#c33b22">(available)</text><text x="80" y="90" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" fill="#c33b22">UPDATED WEEKLY</text></svg>
+    <div class="kicker">Rental · special old designer collections</div>
+    <h1>Piezas de archivo para producciones que quieren parecer de verdad.</h1>
+    <div class="bajada">Curated by <b>@backrowvintage</b>. Colecciones designer de los 90 y 2000 para editoriales, rodajes y campañas — la pieza documentada, su condición garantizada y el estado de disponibilidad real en cada momento.</div>
+  </div>
+  <div class="cinta-a"><span>Curated in Barcelona</span><span>Pulls for editorials · film · campaigns</span><span>Holding 48 h</span></div>
+
+  <div class="bloque-a grano-l">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <div><div class="etq-a">01 — El catálogo</div><div class="h-b">Índice de piezas</div></div>
+      <span class="num-seccion" style="font-family:var(--f-mono);font-size:.72rem;color:var(--gris);letter-spacing:.2em">BRA · 002 → 009</span>
+    </div>
+    <div class="indice">
+      <div class="fila-ind">
+        <span class="cod">BRA-002</span>
+        <div class="q">Prada nylon messenger<small>Spring 1999 · correa roja original</small></div>
+        <div class="meta">SS99 · nylon era<br>Excellent · hardware íntegro</div>
+        <span class="estado libre">(available)</span>
+        <div class="acciones-a"><a class="btn-ind" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20la%20pieza%20BRA-002%20(Prada%20messenger%20SS99)" target="_blank" rel="noopener">Pedir pieza</a><a class="btn-ind ghost" href="https://wa.me/34600000000?text=Hola%2C%20¿me%20pasas%20la%20ficha%20completa%20de%20BRA-002%3F" target="_blank" rel="noopener">Ficha</a></div>
+      </div>
+      <div class="fila-ind">
+        <span class="cod">BRA-005</span>
+        <div class="q">Runway laced top + archive pants<small>FW 1998 · look completo de pasarela</small></div>
+        <div class="meta">FW98 · pasarela<br>Museum · sin señales · full look only</div>
+        <span class="estado ocupado">On production · 12.12</span>
+        <div class="acciones-a"><a class="btn-ind" href="https://wa.me/34600000000?text=Hola%2C%20avísame%20cuando%20se%20libere%20BRA-005%20(look%20pasarela%20FW98)" target="_blank" rel="noopener">Avisarme</a><a class="btn-ind ghost" href="https://wa.me/34600000000?text=Hola%2C%20¿me%20pasas%20la%20ficha%20completa%20de%20BRA-005%3F" target="_blank" rel="noopener">Ficha</a></div>
+      </div>
+      <div class="fila-ind">
+        <span class="cod">BRA-009</span>
+        <div class="q">Curved-handle mini bag<small>early 2000s · piel beige</small></div>
+        <div class="meta">Early 2000s<br>Excellent · asa curva original</div>
+        <span class="estado libre">(available)</span>
+        <div class="acciones-a"><a class="btn-ind" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20la%20pieza%20BRA-009%20(mini%20bag%20asa%20curva)" target="_blank" rel="noopener">Pedir pieza</a><a class="btn-ind ghost" href="https://wa.me/34600000000?text=Hola%2C%20¿me%20pasas%20la%20ficha%20completa%20de%20BRA-009%3F" target="_blank" rel="noopener">Ficha</a></div>
+      </div>
+    </div>
+    <div class="mano" style="color:var(--rojo);margin-top:14px">también hacemos looks completos para el casting — pídelo por pieza ↴</div>
+  </div>
+
+  <div class="bloque-a compacto grano-l" style="border-top:1px solid var(--linea-h)">
+    <div class="etq-a">02 — Cómo funciona el pull</div>
+    <div class="h-b" style="font-size:1.4rem">Condiciones</div>
+    <div class="condiciones">
+      <div class="cond-c"><b>Pull request</b><p>Escríbenos con el casting o la referencia de producción. Preparamos el pull y lo tienes en 48 h.</p></div>
+      <div class="cond-c"><b>Holding</b><p>Las piezas pedidas se reservan 48 h para tu proyecto. Pasado ese tiempo vuelven al índice.</p><div class="mano">48 h — no te duermas</div></div>
+      <div class="cond-c"><b>Rates</b><p>Tarifa por proyecto, según uso y duración. Las piezas de pasarela se alquilan como look completo.</p></div>
+      <div class="cond-c"><b>Seguro y devolución</b><p>Cobertura por el valor de la pieza durante el préstamo. Recogida en Barcelona o mensajería con seguro.</p></div>
+    </div>
+  </div>
+
+  <div class="bloque-a compacto grano-l" style="border-top:1px solid var(--linea-h)">
+    <div class="etq-a">03 — Press &amp; community</div>
+    <div class="h-b" style="font-size:1.4rem">Donde ya ha estado el archivo</div>
+    <div class="press">
+      <div class="press-c"><b>Nike</b> · Air Max TW — AIM day activation</div>
+      <div class="press-c"><b>Editorial</b> · fits mensuales con piezas de archivo</div>
+      <div class="press-c"><b>Comunidad</b> · 10.000+ en las dos cuentas</div>
+    </div>
+  </div>
+
+  <div class="pie-a">
+    <span>Backrow Archive · rental · Barcelona</span>
+    <span><a href="#/vintage">Shop → Backrow Vintage</a></span>
+    <span><a href="https://instagram.com/backrowarchive" target="_blank" rel="noopener">@backrowarchive</a></span>
+  </div>
+</div>
+
+<script>
+function ruta(){
+  var h = location.hash || '#/';
+  document.querySelectorAll('.pag').forEach(function(p){ p.classList.remove('activa') });
+  if(h.indexOf('#/vintage') === 0){ document.getElementById('pag-vintage').classList.add('activa'); }
+  else if(h.indexOf('#/archivo') === 0){ document.getElementById('pag-archivo').classList.add('activa'); }
+  else { document.getElementById('pag-puertas').classList.add('activa'); }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', ruta);
+ruta();
+</script>
+</body>
+</html>
